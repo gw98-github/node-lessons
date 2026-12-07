@@ -8,6 +8,7 @@ import { userRoutes } from "./modules/users/users.routes";
 import { appRoutes } from "./routes/index";
 import { externalUsersRoutes } from "./modules/external-users/external-users.routes";
 import { postsRoutes } from "./modules/posts/posts.routes";
+import { charactersRoutes } from "./modules/characters/characters.routes";
 
 export async function buildApp() {
   const app = Fastify({
@@ -17,6 +18,7 @@ export async function buildApp() {
   app.setValidatorCompiler(validatorCompiler);
   app.setSerializerCompiler(serializerCompiler);
 
+  await app.register(charactersRoutes);
   await app.register(postsRoutes);
   await app.register(externalUsersRoutes);
   await app.register(appRoutes);
