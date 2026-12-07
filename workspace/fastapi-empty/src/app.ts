@@ -4,8 +4,10 @@ import {
   validatorCompiler,
   type ZodTypeProvider,
 } from "fastify-type-provider-zod";
-import { userRoutes } from "./modules/users/users.router";
+import { userRoutes } from "./modules/users/users.routes";
 import { appRoutes } from "./routes/index";
+import { externalUsersRoutes } from "./modules/external-users/external-users.routes";
+import { postsRoutes } from "./modules/posts/posts.routes";
 
 export async function buildApp() {
   const app = Fastify({
@@ -15,6 +17,8 @@ export async function buildApp() {
   app.setValidatorCompiler(validatorCompiler);
   app.setSerializerCompiler(serializerCompiler);
 
+  await app.register(postsRoutes);
+  await app.register(externalUsersRoutes);
   await app.register(appRoutes);
   await app.register(userRoutes);
 
